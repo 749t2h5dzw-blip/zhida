@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>职达 · 把简历和打招呼做好</title>
+  <meta name="description" content="职达：面向求职者的本地优先工作台。三步写好简历、按岗位定制招呼语，并在你本机的浏览器里按保守节奏投递。">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="apple-mobile-web-app-title" content="职达">
+  <meta name="application-name" content="职达">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <header class="topnav">
+      <div class="topnav-inner">
+        <button class="brand" type="button" data-goto="overview" aria-label="职达首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </span>
+          <span class="brand-name">职达</span>
+        </button>
+        <nav class="nav" id="mainNav" aria-label="主导航">
+          <button class="nav-item is-active" data-view="overview">概览</button>
+          <button class="nav-item" data-view="resume">写简历</button>
+          <button class="nav-item" data-view="greeting">打招呼</button>
+          <button class="nav-item" data-view="apply">去投递</button>
+          <button class="nav-item" data-view="scheme">说明</button>
+        </nav>
+        <div class="topnav-right">
+          <span class="save-state" id="saveState">已自动保存</span>
+          <button class="engine-pill is-off" id="enginePill" type="button" title="本地投递引擎状态">
+            <span class="pulse"></span><span id="enginePillText">本地引擎 · 未连接</span>
+          </button>
+          <button class="icon-btn" id="btnAiSettings" type="button" title="AI 设置（可选）" aria-label="AI 设置">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.88 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.11 1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.88.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.88v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"></path></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 概览 -->
+      <section class="view is-active" id="view-overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">求职，从一份好简历开始</p>
+            <h1>把简历做好，<br>把第一句话说到点上。</h1>
+            <p class="lead">职达帮你把简历排版、岗位匹配和打招呼这三件重复的事做好。投不投、什么时候发，始终由你决定。</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-lg" data-goto="resume">开始做简历</button>
+              <button class="btn btn-ghost btn-lg" data-goto="apply">直接去投递</button>
+            </div>
+            <p class="hero-foot">数据只保存在你的浏览器里 · 不收集 BOSS 账号密码 · 可随时导出</p>
+          </div>
+          <div class="hero-stage" aria-hidden="true">
+            <div class="hero-doc"><div class="resume-paper" id="heroResume" style="--accent:#0a4a8f"></div></div>
+            <div class="hero-note">
+              <div class="hero-note-head">
+                <span class="hero-avatar" id="heroAvatar">林</span>
+                <div><b id="heroNoteName">林知远</b><small id="heroNoteRole">后端开发工程师</small></div>
+                <span class="hero-note-tag">招呼语</span>
+              </div>
+              <p id="heroNoteText">您好，关注到这个岗位……</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="numbers">
+          <div><b><span id="boardCap">30</span><small>份</small></b><p>每日投递上限</p></div>
+          <div><b><span id="boardDelay">12–28</span><small>秒</small></b><p>每次打招呼的随机间隔</p></div>
+          <div><b>0<small>项</small></b><p>需要你提供的账号密码</p></div>
+        </div>
+
+        <div class="section-head">
+          <h2>三步，完成一次认真的投递</h2>
+          <p>不用一次做完。每一步都会自动保存在本机，随时可以回来继续。</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card" data-goto="resume">
+            <span class="step-label">第一步</span>
+            <h3>写一份清晰的简历</h3>
+            <p>5 步顺序填写（不填也可跳步查看），10 款高级模板可选。一键下载 PDF 或 Word（.docx），可直接用 WPS / Word 打开。</p>
+            <span class="step-link">去写简历 <i>→</i></span>
+          </article>
+          <article class="step-card" data-goto="greeting">
+            <span class="step-label">第二步</span>
+            <h3>准备一句合适的招呼</h3>
+            <p>粘贴岗位描述，看看你和它有多匹配，再生成一条 80–150 字、只讲事实的招呼语。</p>
+            <span class="step-link">去写招呼语 <i>→</i></span>
+          </article>
+          <article class="step-card" data-goto="apply">
+            <span class="step-label">第三步</span>
+            <h3>按自己的节奏投递</h3>
+            <p>定好方向与每日上限，本机浏览器逐个打开岗位、写好招呼、发送并核对。遇到验证码或异常就停下来。</p>
+            <span class="step-link">设置投递 <i>→</i></span>
+          </article>
+        </div>
+
+        <div class="trust-row">
+          <div>
+            <span class="trust-ico">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+            </span>
+            <h4>不碰账号密码</h4>
+            <p>只在你已经登录的浏览器里操作，不保存、不上传任何登录凭据。</p>
+          </div>
+          <div>
+            <span class="trust-ico">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-2.9 8-7 10-4.1-2-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+            </span>
+            <h4>不绕过验证码</h4>
+            <p>遇到安全验证、登录失效或操作频繁提示，任务暂停，交给你本人处理。</p>
+          </div>
+          <div>
+            <span class="trust-ico">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"></path></svg>
+            </span>
+            <h4>不追求投得多</h4>
+            <p>默认每天最多 30 份。先筛后投、认真写一句，比海投更容易得到回复。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 写简历 -->
+      <section class="view" id="view-resume">
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">第一步 · 写简历</span>
+            <h1>我的简历</h1>
+            <p>5 步顺序填写，不填也能直接点「下一步」或上方进度条查看任意环节。支持 10 款高级简约与微个性模板，最后直接下载 PDF 或 Word。</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn btn-soft" type="button" data-goto="greeting">下一步 · 写招呼语</button>
+            <button class="btn btn-quiet" id="btnLoadSample" type="button">载入示例</button>
+            <button class="btn btn-quiet" id="btnClearProfile" type="button">清空重填</button>
+          </div>
+        </div>
+        <div class="resume-layout">
+          <div class="card editor-card">
+            <div class="wizard-head" id="wizardHead">
+              <div class="wizard-bars" id="wizardBars" aria-label="查看任意步骤（无需先填写）">
+                <button type="button" class="wizard-seg is-current" data-step-idx="0" aria-label="查看第 1 步：基本信息" title="查看：基本信息"><i class="is-current"></i></button>
+                <button type="button" class="wizard-seg" data-step-idx="1" aria-label="查看第 2 步：求职意向" title="查看：求职意向（不填也能直接查看）"><i></i></button>
+                <button type="button" class="wizard-seg" data-step-idx="2" aria-label="查看第 3 步：工作与项目" title="查看：工作与项目（不填也能直接查看）"><i></i></button>
+                <button type="button" class="wizard-seg" data-step-idx="3" aria-label="查看第 4 步：教育经历" title="查看：教育经历（不填也能直接查看）"><i></i></button>
+                <button type="button" class="wizard-seg" data-step-idx="4" aria-label="查看第 5 步：技能证书" title="查看：技能证书（不填也能直接查看）"><i></i></button>
+              </div>
+              <div class="wizard-meta">
+                <strong id="wizardStepTitle">第 1 步 · 基本信息</strong>
+                <span id="wizardStepCount">1 / 5 · 可直接跳步</span>
+              </div>
+            </div>
+            <button class="btn btn-soft mobile-quick-preview" id="btnQuickPreview" type="button">预览排版与挑选模板 →</button>
+            <div class="editor-fields" id="editorFields"></div>
+            <div class="wizard-foot">
+              <button class="btn btn-ghost" id="btnStepPrev" type="button" disabled>← 上一步</button>
+              <span class="wizard-tip" id="wizardTip">填完本步点「下一步」或按回车</span>
+              <button class="btn btn-primary" id="btnStepNext" type="button">下一步：求职意向 →</button>
+            </div>
+            <div class="export-panel">
+              <div class="export-panel-head">
+                <strong>导出简历文件</strong>
+                <span>生成的文件可直接用 WPS / Word 打开，也可发给 HR</span>
+              </div>
+              <div class="export-panel-btns">
+                <button class="btn btn-primary export-btn" id="btnDownloadPdfBottom" type="button" data-export="pdf">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+                  下载 PDF 简历
+                </button>
+                <button class="btn btn-ghost export-btn" id="btnDownloadWordBottom" type="button" data-export="word">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8.5 13l1.5 5 2-4 2 4 1.5-5"></path></svg>
+                  下载 Word（.docx）
+                </button>
+              </div>
+              <p class="export-panel-note">PDF 自动防孤行分页，适合直接投递；Word 为通用单栏可编辑版，方便在 WPS / Word 里继续修改。</p>
+              <div class="export-err-bar" id="exportErrBar" hidden>
+                <div class="export-err-list" id="exportErrList"></div>
+                <div class="export-err-actions">
+                  <button class="btn btn-primary btn-sm" id="btnGoFixErrors" type="button">去修改第一处错误</button>
+                  <button class="btn btn-ghost btn-sm" id="btnExportForce" type="button">我已核对，仍要导出</button>
+                </div>
+              </div>
+              <button class="btn btn-soft export-goto-greet" data-goto="greeting" type="button">下一步：去写岗位招呼语 →</button>
+            </div>
+            <div class="editor-foot">
+              <div class="meter">
+                <div class="meter-bar"><i id="completenessBar" style="width:0%"></i></div>
+                <span id="completenessText">完整度 0%</span>
+              </div>
+              <div class="comp-tips" id="compTips"></div>
+              <details class="backup-details">
+                <summary>换设备备份 / 恢复</summary>
+                <div class="backup-body">
+                  <p>这里下载的 <b>.json</b> 是「填写内容备份」，只用于换电脑后一键恢复资料，<b>不能用 WPS 打开查看简历</b>。要投递或打印简历，请点上方「下载 PDF」或「下载 Word」。</p>
+                  <div class="backup-actions">
+                    <button class="btn btn-soft btn-sm" id="btnExportJson" type="button">下载备份文件 (.json)</button>
+                    <button class="btn btn-soft btn-sm" id="btnImportJson" type="button">从备份恢复</button>
+                  </div>
+                </div>
+              </details>
+              <input type="file" id="importFile" accept=".json,application/json" hidden>
+            </div>
+          </div>
+          <div class="preview-col">
+            <div class="preview-toolbar">
+              <div class="preview-style-row">
+                <span class="hint">强调色</span>
+                <div class="accent-row" id="accentRow" title="强调色">
+                  <button class="accent-dot is-active" data-accent="#0a4a8f" style="--c:#0a4a8f" aria-label="深海蓝" type="button"></button>
+                  <button class="accent-dot" data-accent="#1d1d1f" style="--c:#1d1d1f" aria-label="墨黑" type="button"></button>
+                  <button class="accent-dot" data-accent="#0f6b5c" style="--c:#0f6b5c" aria-label="松绿" type="button"></button>
+                  <button class="accent-dot" data-accent="#a04a2a" style="--c:#a04a2a" aria-label="赭石" type="button"></button>
+                  <button class="accent-dot" data-accent="#2b4acb" style="--c:#2b4acb" aria-label="靛蓝" type="button"></button>
+                  <button class="accent-dot" data-accent="#8f2d3c" style="--c:#8f2d3c" aria-label="酒红" type="button"></button>
+                </div>
+              </div>
+              <div class="preview-export-row">
+                <button class="btn btn-primary" id="btnDownloadPdf" type="button" data-export="pdf">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"></path></svg>
+                  下载 PDF
+                </button>
+                <button class="btn btn-ghost" id="btnDownloadWord" type="button" data-export="word">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6"></path></svg>
+                  下载 Word
+                </button>
+              </div>
+            </div>
+            <div class="tpl-panel">
+              <div class="tpl-panel-head"><strong>挑选简历模板（10 款）</strong><span id="currentTplNote">8 款高级简约 + 2 款微个性</span></div>
+              <div class="tpl-grid" id="templateGallery"></div>
+            </div>
+            <div class="paper-wrap">
+              <div id="resumePreview" class="resume-paper" style="--accent:#0a4a8f"></div>
+            </div>
+            <div class="paper-meta">
+              <span id="pageHint">A4 · 210 × 297 mm</span>
+              <span>PDF 与预览一致并自动防孤行；Word 为通用单栏可编辑版。也可 <button class="paper-print-link" id="btnPrintResume" type="button">系统打印另存</button> · <button class="paper-print-link mobile-back-editor" id="btnBackEditor" type="button">返回继续填写 ↑</button></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 打招呼 -->
+      <section class="view" id="view-greeting">
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">第二步 · 写招呼语</span>
+            <h1>让第一句话说到点上</h1>
+            <p>粘贴岗位描述，先看匹配情况，再生成一条具体、不夸大的招呼语，发送前可自由修改。</p>
+          </div>
+          <div class="view-actions">
+            <span class="engine-badge" id="greetModeBadge">本地规则生成</span>
+            <button class="btn btn-soft" type="button" data-goto="apply">下一步 · 去投递</button>
+          </div>
+        </div>
+        <div class="greet-grid">
+          <div class="card">
+            <div class="card-title-row"><h3>目标岗位</h3><span class="hint">岗位名与公司名可留空</span></div>
+            <div class="form-row two">
+              <label class="field"><span>岗位名称</span><input id="jobTitleInput" type="text" placeholder="例如：Go 后端开发工程师"></label>
+              <label class="field"><span>公司名称</span><input id="companyInput" type="text" placeholder="例如：星澜科技"></label>
+            </div>
+            <label class="field"><span>岗位描述</span>
+              <textarea id="jdInput" rows="10" placeholder="把 BOSS 岗位详情里的「职位描述 / 任职要求」整段复制过来"></textarea>
+            </label>
+            <div class="field-foot"><span id="jdCount">0 字</span><button class="btn btn-link btn-sm" id="btnPasteJd" type="button">粘贴并分析</button></div>
+            <button class="btn btn-primary btn-block btn-lg" id="btnAnalyze" type="button">分析匹配并生成</button>
+            <p class="form-note">匹配度按关键词覆盖率计算，只帮你判断该突出什么，不代表 HR 的看法。</p>
+          </div>
+          <div class="card">
+            <div class="match-panel">
+              <div class="score-ring" id="scoreRing" style="--score:0">
+                <div class="score-inner"><b id="scoreNum">--</b><span>匹配度</span></div>
+              </div>
+              <div class="match-info">
+                <h3 id="matchTitle">等待分析</h3>
+                <p id="matchAdvice">粘贴岗位描述（至少 10 字）并点击「分析匹配并生成」后，这里会说明你的简历覆盖了哪些要求、还有哪些没有体现。</p>
+                <div class="chip-row" id="matchChips"><span class="chip chip-muted">尚未分析</span></div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <div class="card-title-row">
+              <h3>你的招呼语</h3>
+              <div class="seg seg-sm" id="toneSeg">
+                <button class="seg-btn is-active" data-tone="steady" type="button">稳重</button>
+                <button class="seg-btn" data-tone="warm" type="button">热情</button>
+                <button class="seg-btn" data-tone="concise" type="button">简洁</button>
+              </div>
+            </div>
+            <textarea id="greetOutput" class="greet-output" rows="5" placeholder="生成后的招呼语会出现在这里，可以直接修改……"></textarea>
+            <div class="greet-meta"><span id="greetLen">0 字</span><span id="greetSource"></span></div>
+            <div class="greet-ph-warn" id="greetPhWarn" hidden>当前是占位草稿：方括号 [ ] 里的内容没有从你的简历中取值，请替换成你的真实信息后再发送。</div>
+            <div class="greet-actions">
+              <button class="btn btn-primary" id="btnCopyGreeting" type="button">复制招呼语</button>
+              <button class="btn btn-soft" id="btnVariant" type="button">换一条</button>
+              <button class="btn btn-soft" id="btnAiGreeting" type="button">AI 润色</button>
+              <button class="btn btn-link" id="btnSaveDefault" type="button">设为默认</button>
+            </div>
+            <p class="greet-rule">只引用简历已填信息 · 80–150 字 · 一条消息发完，不含换行</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 去投递 -->
+      <section class="view" id="view-apply">
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">第三步 · 去投递</span>
+            <h1>把合适的岗位，认真投出去</h1>
+            <p>先定好范围和节奏，剩下的交给本机浏览器。每个岗位为什么投、为什么跳过，都会实时写在投递记录里。</p>
+          </div>
+        </div>
+
+        <div class="apply-mode-banner" id="applyModeBanner">
+          <strong>在线网页版定位：只做「筛选条件 + 招呼语 + 投递演练」准备，不直接替你投递 BOSS，也没有真实岗位列表</strong>
+          <p>真正自动投递需要在本机运行投递程序（连上后「启动自动投递」会打开你本机浏览器执行）。在纯网页上你可以直接用这三样：① 点「离线演示」按你的真实筛选规则演练哪些岗位会发、哪些宁可跳过；② 点「下载辅助脚本」在已登录的 BOSS 网页里辅助填入招呼语（由你本人按 Enter 发送）；③ 在「写简历」「打招呼」导出 PDF / Word 与定制话术。</p>
+        </div>
+
+        <div class="apply-grid">
+          <div class="apply-left">
+            <div class="card step-card-v">
+              <div class="step-head">
+                <span class="step-no">1</span>
+                <div><h3>投哪些岗位</h3><p>先点选职位标签，再确认城市、月薪区间和学历要求；没填的筛选项不生效。</p></div>
+              </div>
+
+              <div class="preset-wrap">
+                <div class="preset-topbar">
+                  <span class="preset-label">职位选择 <small>点一下加入搜索，再点一下取消</small></span>
+                  <div class="preset-actions">
+                    <button class="btn btn-link btn-sm" id="btnSyncIntention" type="button">按简历意向同步</button>
+                    <button class="btn btn-link btn-sm" id="btnPresetRecommend" type="button">销售精选组合</button>
+                    <button class="btn btn-quiet btn-sm" id="btnPresetClear" type="button">清空</button>
+                  </div>
+                </div>
+                <div id="jobPresetGroups"></div>
+              </div>
+
+              <div class="form-row two">
+                <label class="field"><span>搜索关键词</span><input id="cfgKeywords" type="text" placeholder="点选上方标签自动填入，或用逗号分隔手动输入"></label>
+                <label class="field"><span>目标城市</span><select id="cfgCity"></select></label>
+              </div>
+              <p class="field-subnote">城市范围：中国经济十强城市 + 珠三角城市（广州、深圳同属两组，已合并去重，共 17 个）。</p>
+              <div class="form-row two">
+                <label class="field">
+                  <span>月薪区间（K）</span>
+                  <div class="salary-range">
+                    <input id="cfgSalaryMin" type="number" min="3" max="50" step="0.5" placeholder="3" aria-label="月薪下限（K）">
+                    <i>–</i>
+                    <input id="cfgSalaryMax" type="number" min="3" max="50" step="0.5" placeholder="50" aria-label="月薪上限（K）">
+                    <em>K</em>
+                  </div>
+                </label>
+                <label class="field"><span>岗位要求学历</span><select id="cfgDegree"></select></label>
+              </div>
+              <p class="field-subnote">月薪默认 3K–50K（即 3k–5w），岗位薪资与区间有重叠即保留。销售岗常标注「大专」或「学历不限」，学历筛选默认「不限」以免漏掉你能投的好岗，也可手动改选具体学历。</p>
+              <p class="field-subnote" style="margin-top:-6px">已默认在排除词中屏蔽「保险、贷款/信贷、电话销售、地推、房产中介/置业顾问、会销、主播、拉人头/发展下线」等低门槛坑岗（可在下方「更多筛选」中查看修改）。</p>
+              <label class="field" style="margin-bottom:14px"><span>职位名须包含（可选）</span><input id="cfgIncludeTitles" type="text" placeholder="选填，如：销售,顾问,客户经理；留空不限制"></label>
+              <details class="more">
+                <summary>更多筛选：排除不想去的岗位、公司和描述 <i>+</i></summary>
+                <div class="more-body">
+                  <div class="form-row three">
+                    <label class="field"><span>职位名排除词</span><input id="cfgExcludeTitles" type="text" placeholder="外包,驻场,实习"></label>
+                    <label class="field"><span>公司排除词</span><input id="cfgExcludeCompanies" type="text" placeholder="猎头,人力资源"></label>
+                    <label class="field"><span>JD 排除词</span><input id="cfgExcludeJd" type="text" placeholder="外包,单休,大小周"></label>
+                  </div>
+                </div>
+              </details>
+            </div>
+
+            <div class="card step-card-v">
+              <div class="step-head">
+                <span class="step-no">2</span>
+                <div><h3>投递节奏</h3><p>选一个接近你状态的节奏。拿不准时，用「标准」。</p></div>
+              </div>
+              <div class="pace-grid" id="paceGrid">
+                <button class="pace-card" type="button" data-pace="steady">
+                  <span class="pace-radio"></span>
+                  <b>稳妥</b>
+                  <em>15 份/天 · 间隔 30–60 秒</em>
+                  <small>适合新账号，或比较谨慎的时候</small>
+                </button>
+                <button class="pace-card" type="button" data-pace="standard">
+                  <span class="pace-radio"></span>
+                  <b>标准 <i>推荐</i></b>
+                  <em>30 份/天 · 间隔 12–28 秒</em>
+                  <small>大多数人的默认选择</small>
+                </button>
+                <button class="pace-card" type="button" data-pace="custom">
+                  <span class="pace-radio"></span>
+                  <b>自定义</b>
+                  <em>自己设上限与间隔</em>
+                  <small>清楚自己在做什么时使用</small>
+                </button>
+              </div>
+              <div class="pace-custom" id="paceCustom" hidden>
+                <div class="slider-row">
+                  <div class="slider-head"><span>每日最多发起沟通</span><b><span id="cfgCapValue">30</span> 份</b></div>
+                  <input type="range" id="cfgDailyCap" min="10" max="80" step="5" value="30">
+                  <div class="slider-scale"><span>10 · 保守</span><span>30</span><span>80 · 不建议</span></div>
+                </div>
+                <div class="form-row two">
+                  <label class="field"><span>最短间隔（秒）</span><input id="cfgMinDelay" type="number" min="8" max="60" value="12"></label>
+                  <label class="field"><span>最长间隔（秒）</span><input id="cfgMaxDelay" type="number" min="10" max="120" value="28"></label>
+                </div>
+              </div>
+              <p class="form-note">没有绝对安全的参数。平台并不欢迎自动化，投得越少、越慢，越接近一个真人的节奏。</p>
+            </div>
+
+            <div class="card step-card-v">
+              <div class="step-head">
+                <span class="step-no">3</span>
+                <div><h3>开始前，请知道</h3><p>这些是工具不会越过的边界。</p></div>
+              </div>
+              <ul class="check-list">
+                <li>不保存 BOSS 账号和密码，只使用你已登录的浏览器窗口。</li>
+                <li>不绕过验证码；遇到登录失效或「操作频繁」，任务立即暂停。</li>
+                <li>发送后必须看到你的消息气泡才算成功；不确定时停下来问你，不自动重发。</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="apply-right">
+            <div class="card console-card">
+              <div class="console-head">
+                <div><span class="console-kicker">投递记录</span><h3 id="consoleTitle">准备就绪</h3></div>
+                <span class="state-pill is-idle" id="runStatePill"><i></i><span id="runStateText">待命</span></span>
+              </div>
+              <div class="engine-line"><span class="engine-dot"></span><span id="eoStatus">正在检查本地引擎…</span></div>
+              <div class="stat-grid">
+                <div><b id="statScanned">0</b><span>已扫描</span></div>
+                <div><b id="statSent">0</b><span>已发送</span></div>
+                <div><b id="statSkipped">0</b><span>已跳过</span></div>
+                <div><b id="statFailed">0</b><span>未确认</span></div>
+              </div>
+              <div class="console-current" id="consoleCurrent">还没有开始。想先看筛选与跳过规则点「离线演示」；真正投递 BOSS 需本机运行投递程序或下载辅助脚本。</div>
+              <div class="console-log" id="consoleLog" aria-live="polite">
+                <div class="log-line log-sys"><span>--:--:--</span>等待任务…</div>
+              </div>
+              <div class="console-actions">
+                <button class="btn btn-primary" id="btnRunReal" type="button">启动自动投递</button>
+                <button class="btn btn-soft" id="btnRunDemo" type="button">离线演示</button>
+                <button class="btn btn-quiet" id="btnRunStop" type="button" disabled>停止</button>
+                <button class="btn btn-soft" id="btnResumeRun" type="button" hidden>已处理，继续</button>
+              </div>
+              <p class="console-foot">真实自动投递只在本机运行：需先在本机启动投递程序并登录 BOSS，纯在线网页不会直接发出投递。</p>
+              <div class="script-alt">
+                <p>不想配置本地环境？用浏览器辅助脚本：它帮你写好并填入招呼语，发送由你按 Enter 完成。</p>
+                <div>
+                  <button class="btn btn-soft btn-sm" id="btnDownloadUserScript" type="button">下载辅助脚本</button>
+                  <button class="btn btn-link btn-sm" id="btnShowInstall" type="button">安装步骤</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 说明 -->
+      <section class="view" id="view-scheme">
+        <div class="view-head">
+          <div>
+            <span class="eyebrow">为什么这样做</span>
+            <h1>慢一点，但每一步都有依据</h1>
+            <p>我们不想把「一键投递」做成一个黑盒。下面是查到的依据、做出的取舍，以及你可以自己验证的边界。</p>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <div class="principle-card">
+            <h3>账号只在你手里</h3>
+            <p>不收集 BOSS 密码，不导入 Cookie。登录只发生在你自己的浏览器窗口里，简历和配置也只保存在本机。</p>
+          </div>
+          <div class="principle-card">
+            <h3>发送前，一定有确认</h3>
+            <p>网页脚本模拟点击「发送」会被平台丢弃。我们用真实浏览器输入，并在发送后核对你的消息气泡是否真的出现。</p>
+          </div>
+          <div class="principle-card">
+            <h3>宁可停下，不硬闯</h3>
+            <p>验证码、登录失效、操作频繁、发送结果不明，都会暂停任务，交给你本人判断。没有「防封参数」这种东西。</p>
+          </div>
+        </div>
+
+        <div class="card evidence-card">
+          <div class="card-title-row"><h3>三个事实，决定了我们的做法</h3><span class="hint">来自公开协议、开源项目与 2026-10 的页面实测</span></div>
+          <ul class="fact-list" id="factList"></ul>
+        </div>
+
+        <div class="risk-note">
+          <h3>把风险说在前面</h3>
+          <p>自动投递与平台规则存在冲突，限速只能降低被注意到的概率，不能降到零。最坏的情况是账号被限制或封禁。建议先用离线演示熟悉流程；真实使用时从最少的量开始，出现一次验证码就当天停手；已经有面试安排、或账号对你非常重要的阶段，请回到手动。</p>
+        </div>
+
+        <details class="more-card card" open>
+          <summary><span><b>查看调研明细</b><small>开源项目拆解、10 款简历模板参考与全部参考来源</small></span><i>+</i></summary>
+          <div class="more-body">
+            <h4 class="sub-h">开源项目拆解：借鉴什么、避开什么</h4>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead><tr><th>项目</th><th>技术路线</th><th>可借鉴</th><th>局限与风险</th></tr></thead>
+                <tbody id="projectTable"></tbody>
+              </table>
+            </div>
+            <div class="two-col">
+              <div>
+                <h4 class="sub-h">简历生成：借鉴了什么</h4>
+                <ul class="link-list" id="resumeToolsList"></ul>
+              </div>
+              <div>
+                <h4 class="sub-h">全部参考来源</h4>
+                <div class="source-grid" id="sourceGrid"></div>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <p class="foot-note">职达 · 与 BOSS 直聘官方无关 · 仅供个人求职辅助，请自行评估账号与合规风险</p>
+      </section>
+    </main>
+  </div>
+
+  <!-- 打印输出容器（仅打印时可见） -->
+  <div id="printRoot" aria-hidden="true"></div>
+
+  <!-- AI 设置 -->
+  <dialog id="aiDialog" class="dialog">
+    <div class="dialog-card">
+      <div class="dialog-head"><div><span class="eyebrow">可选</span><h3>AI 润色设置</h3></div><button class="dialog-x" id="btnCloseAi" type="button" aria-label="关闭">×</button></div>
+      <p class="dialog-note">不配置也能用：匹配与招呼语默认由本地规则生成。配置后可让大模型在简历事实范围内润色表达。Key 只保存在当前标签页，不会写入下载的脚本，也不会随 JSON 导出。</p>
+      <label class="field"><span>API 地址（兼容 OpenAI 格式）</span><input id="aiBaseUrl" type="url" placeholder="https://api.deepseek.com/v1"></label>
+      <div class="form-row two">
+        <label class="field"><span>模型名称</span><input id="aiModel" type="text" placeholder="deepseek-chat"></label>
+        <label class="field"><span>API Key</span><input id="aiKey" type="password" placeholder="sk-..." autocomplete="off"></label>
+      </div>
+      <div class="dialog-result" id="aiTestResult"></div>
+      <div class="dialog-actions">
+        <button class="btn btn-soft" type="button" id="btnAiTest">测试连接</button>
+        <span class="spacer"></span>
+        <button class="btn btn-quiet" type="button" id="btnAiCancel">取消</button>
+        <button class="btn btn-primary" type="button" id="btnAiSave">保存设置</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 安装步骤 -->
+  <dialog id="installDialog" class="dialog">
+    <div class="dialog-card">
+      <div class="dialog-head"><div><span class="eyebrow">辅助脚本</span><h3>怎么使用浏览器脚本</h3></div><button class="dialog-x" id="btnCloseInstall" type="button" aria-label="关闭">×</button></div>
+      <ol class="install-steps">
+        <li><b>安装脚本管理器</b><span>在 Chrome 或 Edge 安装「篡改猴 Tampermonkey」或「暴力猴 Violentmonkey」。</span></li>
+        <li><b>导入生成的脚本</b><span>点击「下载辅助脚本」得到 .user.js 文件；在 Tampermonkey 管理面板选择「实用工具 → 导入文件」，或新建脚本后粘贴全文并保存。</span></li>
+        <li><b>登录 BOSS 并打开搜索结果页</b><span>先按自己的条件筛选岗位，页面右上侧会出现「职达 · 投递助手」面板。</span></li>
+        <li><b>扫描当前页，再开始队列</b><span>脚本会逐个打开岗位、生成并填入招呼语，然后停下来等你按 Enter 发送；点「已发送，下一位」才会记录并继续。</span></li>
+        <li><b>关掉 BOSS 的自动招呼语开关</b><span>否则 HR 可能同时收到默认话术和你的定制招呼语两条消息。</span></li>
+      </ol>
+      <div class="dialog-note">遇到验证码、登录失效或操作频繁，脚本会立即暂停；它不会绕过验证，也不会替你点击发送按钮。</div>
+      <div class="dialog-actions"><span class="spacer"></span><button class="btn btn-primary" id="btnCloseInstall2" type="button">知道了</button></div>
+    </div>
+  </dialog>
+
+  <!-- 本地引擎未连接 -->
+  <dialog id="engineDialog" class="dialog">
+    <div class="dialog-card">
+      <div class="dialog-head"><div><span class="eyebrow">自动投递</span><h3>需要在本机运行一个小程序</h3></div><button class="dialog-x" id="btnCloseEngine" type="button" aria-label="关闭">×</button></div>
+      <p class="dialog-note">网页本身不能跨站操控 BOSS 的标签页。正式投递需要在你自己的电脑上启动职达的本地服务，由它打开一个带界面的浏览器，完成打开岗位、发送和核对。</p>
+      <div class="cmd-block">
+        <div><span>Windows</span><code>双击项目文件夹里的 start.bat</code></div>
+        <div><span>Mac / Linux</span><code>python engine/server.py</code></div>
+        <div><span>首次安装（只需一次）</span><code>python -m pip install playwright</code></div>
+      </div>
+      <p class="dialog-note">启动后，本页顶部会显示「本地引擎 · 在线」。如果只是想先看看完整流程，可以直接运行离线演示：它会在浏览器里模拟筛选、写招呼、发送和核对，不会访问 BOSS 直聘。</p>
+      <div class="dialog-actions">
+        <button class="btn btn-soft" id="btnCopyCmd" type="button">复制启动命令</button>
+        <span class="spacer"></span>
+        <button class="btn btn-quiet" id="btnCloseEngine2" type="button">稍后再说</button>
+        <button class="btn btn-primary" id="btnDialogDemo" type="button">先看离线演示</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/vendor/docx.min.js" defer></script>
+  <script src="assets/js/vendor/html2canvas.min.js" defer></script>
+  <script src="assets/js/vendor/jspdf.umd.min.js" defer></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/resume.js" defer></script>
+  <script src="assets/js/exporter.js" defer></script>
+  <script src="assets/js/greeting.js" defer></script>
+  <script src="assets/js/userscript.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

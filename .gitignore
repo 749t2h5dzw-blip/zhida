@@ -1,0 +1,14 @@
+# 本地引擎运行数据：登录态、投递账本、浏览器 profile，绝不入库
+engine/data/
+engine/__pycache__/
+__pycache__/
+*.pyc
+
+# 部署临时产物
+_site/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
